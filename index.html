@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orymate</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#1B2A41',      // L'Héritage Oryzon / Confiance
+                            accent: '#D38068',    // Couleur corail/abricot du nouveau logo Orymate
+                            stone: '#D4D9DE',     // Structure / Bordures
+                            offwhite: '#F2F0EB',  // Lumière / Sérénité
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'corporate': '0 10px 30px -10px rgba(27, 42, 65, 0.08)',
+                        'corporate-hover': '0 20px 40px -10px rgba(211, 128, 104, 0.15)', // Ombre avec l'accent
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F2F0EB;
+            color: #1B2A41;
+            overflow-x: hidden;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .marquee-container {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 3rem;
+        }
+        .marquee-content {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: space-around;
+            gap: 3rem;
+            min-width: 100%;
+            animation: scroll 25s linear infinite;
+        }
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(-100% - 3rem)); }
+        }
+        
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md bg-brand-offwhite/90 border-b border-brand-stone/40" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <a href="#" class="flex items-center group">
+                <img src="logo.png" alt="Logo Orymate" class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+            </a>
+
+            <div class="hidden lg:flex gap-8 items-center font-medium text-sm">
+                <a href="#probleme" class="hover:text-brand-accent transition-colors">Le problème</a>
+                <a href="#solution" class="hover:text-brand-accent transition-colors">La solution</a>
+                <a href="#equipe" class="hover:text-brand-accent transition-colors">Les collaborateurs IA</a>
+                <a href="#tarifs" class="hover:text-brand-accent transition-colors">Tarifs</a>
+                <a href="#faq" class="hover:text-brand-accent transition-colors">FAQ</a>
+            </div>
+
+            <div class="hidden md:flex gap-4 items-center">
+                <a href="#" class="text-sm font-semibold hover:text-brand-accent transition-colors">Se connecter</a>
+                <a href="#tarifs" class="px-5 py-2.5 bg-brand-navy text-white rounded-lg hover:bg-brand-accent transition-all duration-300 shadow-md font-semibold text-sm">
+                    Essai gratuit
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-20 px-6 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-40 -mt-40 w-[600px] h-[600px] bg-brand-accent/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="reveal">
+                <div class="inline-block px-4 py-1.5 bg-brand-stone/30 text-brand-navy text-xs font-bold uppercase tracking-wider rounded-full mb-6 border border-brand-stone/50">
+                    Collaborateurs IA Marketplace
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-extrabold leading-[1.1] mb-6 tracking-tight text-brand-navy">
+                    vos marketplaces ne dorment jamais.<br>
+                    <span class="text-brand-accent">vos collaborateurs ia non plus.</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-600 mb-8 font-light leading-relaxed max-w-lg">
+                    Pendant que vous avancez sur les sujets stratégiques, vos collaborateurs IA surveillent vos marketplaces, détectent les anomalies et préparent les actions à mener. Vous gardez toujours le contrôle.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#tarifs" class="px-8 py-3.5 bg-brand-accent text-white rounded-lg hover:bg-brand-navy transition-all duration-300 font-semibold shadow-corporate">
+                        Démarrer l'essai gratuit
+                    </a>
+                    <a href="#solution" class="px-8 py-3.5 bg-white border border-brand-stone text-brand-navy rounded-lg hover:border-brand-accent hover:text-brand-accent transition-all duration-300 font-semibold shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-play text-sm"></i> Voir la démo
+                    </a>
+                </div>
+                <p class="mt-4 text-xs text-gray-500 font-medium">15 jours · sans engagement · sur votre catalogue</p>
+            </div>
+            
+            <div class="relative reveal delay-200">
+                <div class="bg-white p-6 rounded-2xl shadow-corporate border border-brand-stone/50 relative z-10">
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold shrink-0">T</div>
+                            <div class="bg-brand-offwhite p-4 rounded-2xl rounded-tl-none border border-brand-stone/30 w-full">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-bold text-brand-navy text-sm">Théo · Super Assistant</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Je mobilise l’Agent Monitoring.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold shrink-0">L</div>
+                            <div class="bg-white border border-brand-accent/30 p-4 rounded-2xl rounded-tl-none shadow-sm w-full">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-bold text-brand-navy text-sm">Lina · Agent Monitoring</span>
+                                    <span class="text-xs text-brand-accent font-bold bg-brand-accent/10 px-2 py-1 rounded">Urgent</span>
+                                </div>
+                                <p class="text-sm text-gray-800 font-medium mb-3">Buy Box perdue à 03:12 — un concurrent vous a sous-coté de 4,30 €.</p>
+                                
+                                <div class="grid grid-cols-2 gap-2 mb-3">
+                                    <div class="bg-brand-offwhite p-2 rounded border border-brand-stone/30">
+                                        <p class="text-xs text-gray-500">Statut</p>
+                                        <p class="font-bold text-red-500 text-sm">Perdue</p>
+                                    </div>
+                                    <div class="bg-brand-offwhite p-2 rounded border border-brand-stone/30">
+                                        <p class="text-xs text-gray-500">Stock</p>
+                                        <p class="font-bold text-brand-navy text-sm">12 unités</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-brand-navy text-white text-xs font-bold py-2 rounded hover:bg-brand-accent transition">Repositionner le prix</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-10 bg-white border-y border-brand-stone/40 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-4 text-center">
+            <p class="text-sm font-semibold text-gray-500 uppercase tracking-widest">Connecté à plus de 200 marketplaces</p>
+        </div>
+        <div class="marquee-container opacity-60 hover:opacity-100 transition-opacity duration-300">
+            <div class="marquee-content font-bold text-xl text-brand-navy/60">
+                <span>Amazon</span> <span>Cdiscount</span> <span>ManoMano</span> <span>Castorama</span> 
+                <span>Leroy Merlin</span> <span>Fnac·Darty</span> <span>eBay</span> <span>Rakuten</span> 
+                <span>Decathlon</span> <span>Cultura</span>
+            </div>
+            <div class="marquee-content font-bold text-xl text-brand-navy/60">
+                <span>Amazon</span> <span>Cdiscount</span> <span>ManoMano</span> <span>Castorama</span> 
+                <span>Leroy Merlin</span> <span>Fnac·Darty</span> <span>eBay</span> <span>Rakuten</span> 
+                <span>Decathlon</span> <span>Cultura</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-brand-offwhite" id="probleme">
+        <div class="max-w-7xl mx-auto text-center mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight text-brand-navy">
+                le vrai problème n'est jamais<br>un incident isolé.
+            </h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                Ce sont des dizaines de micro-décisions, d'anomalies et de tâches répétitives qui s'accumulent chaque jour, jusqu'à vous coûter ce que vous avez de plus précieux : votre temps… puis votre marge.
+            </p>
+        </div>
+
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 reveal">
+            <div class="bg-white p-8 rounded-2xl border border-brand-stone shadow-sm">
+                <h3 class="text-xl font-bold text-brand-navy mb-6 flex items-center gap-3">
+                    <i class="fa-regular fa-clock text-brand-accent"></i> Ce qui vous fait perdre du temps
+                </h3>
+                <ul class="space-y-6">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-xmark text-red-400 mt-1"></i>
+                        <div>
+                            <strong class="block text-brand-navy">Service client</strong>
+                            <span class="text-sm text-gray-600">L’historique de commande à fouiller avant de pouvoir répondre au moindre ticket.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-xmark text-red-400 mt-1"></i>
+                        <div>
+                            <strong class="block text-brand-navy">Prix & stocks</strong>
+                            <span class="text-sm text-gray-600">Les mêmes tableaux de bord vérifiés plusieurs fois par jour, « au cas où ».</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-xmark text-red-400 mt-1"></i>
+                        <div>
+                            <strong class="block text-brand-navy">Fiches produits</strong>
+                            <span class="text-sm text-gray-600">Chaque fiche produit à réadapter, attribut par attribut, selon la marketplace.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="bg-brand-navy p-8 rounded-2xl border border-brand-navy shadow-corporate text-white">
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-3 text-brand-offwhite">
+                    <i class="fa-solid fa-chart-line text-brand-accent"></i> Ce qui vous fait perdre de la marge
+                </h3>
+                <ul class="space-y-6">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-exclamation-circle text-brand-accent mt-1"></i>
+                        <div>
+                            <strong class="block text-white">Visibilité pénalisée</strong>
+                            <span class="text-sm text-brand-stone">Un retard de réponse, et c’est votre note vendeur qui chute.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-exclamation-circle text-brand-accent mt-1"></i>
+                        <div>
+                            <strong class="block text-white">CA évaporé</strong>
+                            <span class="text-sm text-brand-stone">Une Buy Box perdue ou une rupture de stock non détectée coûte cher à la minute.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-exclamation-circle text-brand-accent mt-1"></i>
+                        <div>
+                            <strong class="block text-white">Pilotage à l'aveugle</strong>
+                            <span class="text-sm text-brand-stone">Une marge globale qui se dégrade silencieusement car vous gérez l’urgence au lieu de la stratégie.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white border-t border-brand-stone/30" id="equipe">
+        <div class="max-w-7xl mx-auto text-center mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight text-brand-navy">
+                et si chaque problème avait<br><span class="text-brand-accent">un collaborateur dédié ?</span>
+            </h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                Cinq collaborateurs IA, chacun spécialisé dans son métier. Chaque collaborateur surveille un périmètre précis, détecte les incidents et transmet les actions prioritaires à votre Super Assistant.
+            </p>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            
+            <div class="bg-brand-offwhite rounded-2xl p-8 border border-brand-stone shadow-sm hover:shadow-corporate transition-all duration-300 group reveal">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-xl bg-brand-navy text-white flex items-center justify-center text-xl font-bold group-hover:bg-brand-accent transition-colors shadow-md">T</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-navy">Théo</h3>
+                        <p class="text-brand-accent font-semibold text-sm">Agent Orchestrateur</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 text-sm mb-6 h-16">
+                    Expert Marketplace qui analyse votre besoin et oriente vers le bon agent ou collaborateur IA.
+                </p>
+                <div class="bg-white p-4 rounded-lg border border-brand-stone/50 border-l-4 border-l-brand-accent text-sm">
+                    <strong class="block text-brand-navy mb-1 text-xs uppercase tracking-wider">Alerte type</strong>
+                    <span class="text-gray-700 italic">"7 incidents prioritaires nécessitent votre validation aujourd’hui."</span>
+                </div>
+            </div>
+
+            <div class="bg-brand-offwhite rounded-2xl p-8 border border-brand-stone shadow-sm hover:shadow-corporate transition-all duration-300 group reveal delay-100">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-xl bg-brand-navy text-white flex items-center justify-center text-xl font-bold group-hover:bg-brand-accent transition-colors shadow-md">L</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-navy">Lina</h3>
+                        <p class="text-brand-accent font-semibold text-sm">Agent Monitoring</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 text-sm mb-6 h-16">
+                    Surveille toutes les marketplaces, détecte les anomalies, crée des alertes et génère des rapports.
+                </p>
+                <div class="bg-white p-4 rounded-lg border border-brand-stone/50 border-l-4 border-l-brand-accent text-sm">
+                    <strong class="block text-brand-navy mb-1 text-xs uppercase tracking-wider">Alerte type</strong>
+                    <span class="text-gray-700 italic">"8 produits ont une marge inférieure au seuil défini sur ManoMano."</span>
+                </div>
+            </div>
+
+            <div class="bg-brand-offwhite rounded-2xl p-8 border border-brand-stone shadow-sm hover:shadow-corporate transition-all duration-300 group reveal delay-200">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-xl bg-brand-navy text-white flex items-center justify-center text-xl font-bold group-hover:bg-brand-accent transition-colors shadow-md">I</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-navy">Inès</h3>
+                        <p class="text-brand-accent font-semibold text-sm">Agent SAV</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 text-sm mb-6 h-16">
+                    Collecte les messages clients de toutes les marketplaces et prépare des réponses selon le contexte.
+                </p>
+                <div class="bg-white p-4 rounded-lg border border-brand-stone/50 border-l-4 border-l-brand-accent text-sm">
+                    <strong class="block text-brand-navy mb-1 text-xs uppercase tracking-wider">Alerte type</strong>
+                    <span class="text-gray-700 italic">"3 messages clients sont ouverts depuis plus de 24 heures sur Amazon."</span>
+                </div>
+            </div>
+
+            <div class="bg-brand-offwhite rounded-2xl p-8 border border-brand-stone shadow-sm hover:shadow-corporate transition-all duration-300 group reveal">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-xl bg-brand-navy text-white flex items-center justify-center text-xl font-bold group-hover:bg-brand-accent transition-colors shadow-md">M</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-navy">Maxime</h3>
+                        <p class="text-brand-accent font-semibold text-sm">Agent Catalogue</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 text-sm mb-6 h-16">
+                    Aide à la création et à l’optimisation des fiches produits pour maximiser visibilité et performance.
+                </p>
+                <div class="bg-white p-4 rounded-lg border border-brand-stone/50 border-l-4 border-l-brand-accent text-sm">
+                    <strong class="block text-brand-navy mb-1 text-xs uppercase tracking-wider">Alerte type</strong>
+                    <span class="text-gray-700 italic">"12 offres Cdiscount ne sont plus visibles à cause d’un attribut manquant."</span>
+                </div>
+            </div>
+
+            <div class="bg-brand-offwhite rounded-2xl p-8 border border-brand-stone shadow-sm hover:shadow-corporate transition-all duration-300 group reveal delay-100">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-xl bg-brand-navy text-white flex items-center justify-center text-xl font-bold group-hover:bg-brand-accent transition-colors shadow-md">C</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-navy">Clara</h3>
+                        <p class="text-brand-accent font-semibold text-sm">Agent RAG</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 text-sm mb-6 h-16">
+                    Expert en documentation marketplace et process. Recherche, synthétise et fournit les bonnes réponses.
+                </p>
+                <div class="bg-white p-4 rounded-lg border border-brand-stone/50 border-l-4 border-l-brand-accent text-sm">
+                    <strong class="block text-brand-navy mb-1 text-xs uppercase tracking-wider">Alerte type</strong>
+                    <span class="text-gray-700 italic">"5 commandes payées ne sont pas remontées dans votre outil de gestion."</span>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-brand-navy text-white relative overflow-hidden" id="solution">
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-[800px] bg-brand-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight text-white">
+                    tous vos canaux,<br>un seul tableau de bord.
+                </h2>
+                <p class="text-lg text-brand-stone mb-8 font-light">
+                    Vos collaborateurs IA ne se contentent pas d'alerter : ils consolident vos ventes, vos stocks et vos positions concurrentielles en une lecture unique.
+                </p>
+                
+                <ul class="space-y-4 text-brand-offwhite font-medium">
+                    <li class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-brand-accent flex items-center justify-center text-xs text-brand-navy"><i class="fa-solid fa-check"></i></div>
+                        Buy Box et prix concurrents suivis en continu
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-brand-accent flex items-center justify-center text-xs text-brand-navy"><i class="fa-solid fa-check"></i></div>
+                        Ruptures anticipées avant impact sur les ventes
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-brand-accent flex items-center justify-center text-xs text-brand-navy"><i class="fa-solid fa-check"></i></div>
+                        Alertes priorisées, pas une boîte de notifications
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="bg-brand-offwhite rounded-2xl p-6 shadow-2xl reveal delay-200 text-brand-navy border border-brand-stone">
+                <div class="flex justify-between items-center border-b border-brand-stone pb-4 mb-4">
+                    <span class="font-bold">app.orymate.com</span>
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-xl border border-brand-stone/50 shadow-sm text-center">
+                        <p class="text-xs text-gray-500 font-bold uppercase mb-1">CA du jour</p>
+                        <p class="text-2xl font-black text-brand-navy">48,2 k€</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-brand-stone/50 shadow-sm text-center">
+                        <p class="text-xs text-gray-500 font-bold uppercase mb-1">Buy Box</p>
+                        <p class="text-2xl font-black text-brand-accent">87 %</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-brand-stone/50 shadow-sm text-center">
+                        <p class="text-xs text-gray-500 font-bold uppercase mb-1">Tickets ouverts</p>
+                        <p class="text-2xl font-black text-red-500">5</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-xl border border-brand-stone/50 shadow-sm">
+                    <p class="text-sm font-bold mb-4">Ventes par marketplace</p>
+                    <div class="space-y-2">
+                        <div class="w-full bg-brand-offwhite rounded-full h-4 overflow-hidden flex">
+                            <div class="bg-brand-navy h-full w-2/5"></div>
+                            <div class="bg-brand-accent h-full w-1/4"></div>
+                            <div class="bg-gray-400 h-full w-1/5"></div>
+                            <div class="bg-brand-stone h-full w-auto flex-1"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-500 font-medium">
+                            <span>Amazon</span>
+                            <span>ManoMano</span>
+                            <span>Cdiscount</span>
+                            <span>Autres</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-brand-offwhite" id="tarifs">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-extrabold mb-4 tracking-tight text-brand-navy">des tarifs qui suivent votre usage.</h2>
+                <p class="text-lg text-gray-600">Commencez par 15 jours d'essai gratuits. Puis un plan qui suit votre usage réel.</p>
+                <div class="mt-6 inline-flex bg-brand-stone/30 rounded-lg p-1">
+                    <button class="px-6 py-2 rounded-md bg-white shadow-sm text-sm font-bold text-brand-navy">Mensuel</button>
+                    <button class="px-6 py-2 rounded-md text-sm font-bold text-gray-500">Annuel <span class="text-brand-accent">-20%</span></button>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl p-8 border border-brand-stone shadow-sm reveal">
+                    <h3 class="text-2xl font-bold text-brand-navy mb-2">Starter</h3>
+                    <div class="flex items-baseline gap-2 mb-6">
+                        <span class="text-5xl font-black text-brand-navy">199 €</span>
+                        <span class="text-gray-500">/ mois HT</span>
+                    </div>
+                    <a href="#" class="block w-full py-3 px-4 bg-brand-offwhite border border-brand-stone text-center text-brand-navy font-bold rounded-lg hover:bg-brand-stone/50 transition mb-8">
+                        Démarrer l'essai gratuit
+                    </a>
+                    <ul class="space-y-4 text-sm text-gray-700">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-accent"></i> Toute l’équipe de collaborateurs IA</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-accent"></i> Usage mesuré au token</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-accent"></i> Validation humaine</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-accent"></i> Support email</li>
+                    </ul>
+                </div>
+
+                <div class="bg-brand-navy rounded-2xl p-8 shadow-corporate reveal delay-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brand-accent text-white text-xs font-bold px-4 py-1 rounded-bl-lg">Populaire</div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Pro</h3>
+                    <div class="flex items-baseline gap-2 mb-6 text-white">
+                        <span class="text-5xl font-black">499 €</span>
+                        <span class="text-brand-stone/70">/ mois HT</span>
+                    </div>
+                    <a href="#" class="block w-full py-3 px-4 bg-brand-accent text-white text-center font-bold rounded-lg hover:bg-white hover:text-brand-accent transition shadow-lg mb-8">
+                        Démarrer l'essai gratuit
+                    </a>
+                    <ul class="space-y-4 text-sm text-brand-offwhite">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-accent"></i> Volume d’usage étendu</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-accent"></i> Surveillance continue 24/7</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-accent"></i> Rapports consolidés</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-accent"></i> Support prioritaire</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white border-y border-brand-stone/30" id="faq">
+        <div class="max-w-3xl mx-auto reveal">
+            <h2 class="text-3xl font-extrabold mb-10 text-center text-brand-navy">Ce qu'on nous demande le plus</h2>
+            
+            <div class="space-y-4">
+                <details class="group bg-brand-offwhite rounded-lg border border-brand-stone/50 open:bg-white open:border-brand-accent/30 transition-all duration-300">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-brand-navy">
+                        <span>À quelles marketplaces vous connectez-vous ?</span>
+                        <span class="transition group-open:rotate-180 text-brand-accent"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-600 mt-2 px-6 pb-6 text-sm leading-relaxed">
+                        Amazon, Cdiscount, ManoMano, Castorama, Leroy Merlin, Fnac/Darty, eBay et Rakuten en standard, via notre socle de connecteurs. D’autres canaux sont ajoutés en continu.
+                    </div>
+                </details>
+
+                <details class="group bg-brand-offwhite rounded-lg border border-brand-stone/50 open:bg-white open:border-brand-accent/30 transition-all duration-300">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-brand-navy">
+                        <span>Mes collaborateurs IA peuvent-ils agir sans moi ?</span>
+                        <span class="transition group-open:rotate-180 text-brand-accent"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-600 mt-2 px-6 pb-6 text-sm leading-relaxed">
+                        Vous gardez le contrôle total. Par défaut, les IA préparent les actions et demandent votre validation. Vous pouvez configurer des règles d'automatisation complète selon votre niveau de confiance.
+                    </div>
+                </details>
+                
+                <details class="group bg-brand-offwhite rounded-lg border border-brand-stone/50 open:bg-white open:border-brand-accent/30 transition-all duration-300">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-brand-navy">
+                        <span>Combien de temps pour être opérationnel ?</span>
+                        <span class="transition group-open:rotate-180 text-brand-accent"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-600 mt-2 px-6 pb-6 text-sm leading-relaxed">
+                        La connexion via OAuth se fait en quelques clics. Vos collaborateurs IA sont opérationnels et commencent à analyser vos données en moins de 24 heures.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-navy pt-24 pb-10 border-t border-brand-navy">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal mb-20">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-white tracking-tight">démarrez l'essai gratuit<br>sur votre catalogue.</h2>
+            <p class="text-brand-stone mb-10 text-lg">
+                15 jours pour voir votre équipe actuelle devenir 5 fois plus efficace.<br>
+                Sans carte bancaire · sans engagement
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#" class="px-8 py-4 bg-brand-accent text-white rounded-lg hover:bg-white hover:text-brand-accent transition-all duration-300 font-bold shadow-lg">
+                    Démarrer l'essai gratuit
+                </a>
+                <a href="#" class="px-8 py-4 bg-transparent border border-brand-stone/50 text-white rounded-lg hover:bg-brand-stone/10 transition-all duration-300 font-bold">
+                    Voir la démo
+                </a>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-white/10 pt-16 flex flex-col md:flex-row justify-between text-brand-stone text-sm">
+            <div class="mb-8 md:mb-0 max-w-xs">
+                <img src="logo.png" alt="Orymate by Oryzon" class="h-8 mb-4 brightness-0 invert">
+                <p class="text-xs font-bold text-brand-accent mb-6 uppercase tracking-wider">by Oryzon Partners</p>
+                <p class="text-xs leading-relaxed mb-6">Cinq collaborateurs IA qui surveillent vos opérations marketplace — vous gardez le contrôle des décisions.</p>
+                <a href="mailto:contact@orymate.com" class="hover:text-brand-accent transition font-medium">contact@orymate.com</a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+                <div>
+                    <h4 class="text-white font-bold mb-4">Produit</h4>
+                    <ul class="space-y-3 text-xs">
+                        <li><a href="#" class="hover:text-brand-accent transition">Fonctionnalités</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition">Collaborateurs IA</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition">Intégrations</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Ressources</h4>
+                    <ul class="space-y-3 text-xs">
+                        <li><a href="#" class="hover:text-brand-accent transition">Centre d'aide</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition">Documentation</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Entreprise</h4>
+                    <ul class="space-y-3 text-xs">
+                        <li><a href="#" class="hover:text-brand-accent transition">À propos</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition">Oryzon Partners</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition">Mentions légales</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs text-brand-stone/50">
+            <p>© 2026 Orymate — une solution Oryzon Partners</p>
+            <div class="flex gap-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-brand-accent transition">LinkedIn</a>
+                <a href="#" class="hover:text-brand-accent transition">Politique de confidentialité</a>
+                <a href="#" class="hover:text-brand-accent transition">Conditions d'utilisation</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const reveals = document.querySelectorAll(".reveal");
+            const revealOnScroll = () => {
+                for (let i = 0; i < reveals.length; i++) {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = reveals[i].getBoundingClientRect().top;
+                    const elementVisible = 100;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            };
+            window.addEventListener("scroll", revealOnScroll);
+            revealOnScroll(); 
+
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('shadow-sm');
+                } else {
+                    navbar.classList.remove('shadow-sm');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
